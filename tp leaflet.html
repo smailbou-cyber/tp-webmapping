@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<base target="_top">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	
+	<title>Quick Start - Leaflet</title>
+	
+	<link rel="shortcut icon" type="image/x-icon" href="docs/images/favicon.ico" />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+	<style>
+		html, body {
+			height: 100%;
+			margin: 0;
+		}
+		.leaflet-container {
+			height: 400px;
+			width: 600px;
+			max-width: 100%;
+			max-height: 100%;
+		}
+	</style>
+
+	
+</head>
+<body>
+
+
+
+<div id="map" style="width: 1700px; height: 1000px;"></div>
+<script>
+
+	const map = L.map('map').setView([33.97,-6.8], 16);
+
+	const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+		maxZoom: 19,
+		attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+	}).addTo(map);
+
+	const marker = L.marker([33.97280144757654, -6.86827401157424]).addTo(map)
+		.bindPopup('<b>Hello world!</b><br />I am a popup.').openPopup();
+
+	const circle = L.circle([33.97621139191508, -6.867407898115532], {
+		color: 'red',
+		fillColor: '#f03',
+		fillOpacity: 0.5,
+		radius: 20
+	}).addTo(map).bindPopup('I am a circle.');
+ 
+const imagedepartement = '<img src="' + 'Screenshot 2025-10-20 110852.png' + '" alt="Image du département" style="width:150px; height:auto;">' + 
+                         '<h2>Département Topo</h2>' ;
+	const polygon = L.polygon([
+		[33.97631600527393, -6.86729822981064],
+        [33.9764892604484, -6.867135555010138],
+		[33.976583999340384, -6.867021309319432],
+        [33.976670745623295, -6.867146032035739],
+		[33.976742137331, -6.867073038941467],
+        [33.976712254319594, -6.867026572042058],
+        [33.97678617543389, -6.8669478628042855],
+        [33.97673348698667, -6.866858722221747],
+        [33.97680456673724, -6.866780111600413],
+        [33.976677783878095, -6.866595039182667],
+        [33.976599934660356, -6.866651365570677],
+        [33.976546552298444, -6.866589674764763],
+        [33.97646203015683, -6.866658071093059],
+        [33.976415320516196, -6.866631249003531],
+        [33.97629298562152, -6.8667599950332665],
+        [33.97636193803836, -6.866918245361485],
+        [33.9761773233774, -6.867096612256848]
+    
+	]).addTo(map).bindPopup(imagedepartement); 
+
+
+	const popup = L.popup()
+		.setLatLng([33.977064282966005, -6.867489094671694])
+		.setContent('departement topo.')
+		.openOn(map);
+
+	function onMapClick(e) {
+		popup
+			.setLatLng(e.latlng)
+			.setContent(`You clicked the map at ${e.latlng.toString()}`)
+			.openOn(map);
+	}
+
+	map.on('click', onMapClick);
+
+    // Création de la polyligne
+const polyline = L.polyline([
+    [33.97631600527393, -6.86729822981064],
+    [33.97280144757654, -6.86827401157424]
+]
+    , {
+    color: 'blue',       // Couleur du trait
+    weight: 5,           // Épaisseur du trait en pixels
+    opacity: 0.8         // Opacité du trait (0.0 à 1.0)
+}).addTo(map);
+
+// Optionnel : adapter la vue de la carte à la ligne nouvellement créée
+map.fitBounds(polyline.getBounds());
+
+</script>
+
+
+
+</body>
+</html>
